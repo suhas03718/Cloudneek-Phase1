@@ -1,86 +1,91 @@
-import axios from 'axios';
+import axios from 'axios'; // Keep axios for login/register
+import apiClient from './apiClient'; // Import the new client for protected requests
 
-// IMPORTANT: Make sure this is your computer's correct IPv4 address or localhost if running on the same machine.
-const API_URL = 'http://127.0.0.1:8000';
+// --- Authentication Functions ---
+
+/**
+ * Registers a new user. This doesn't need a token.
+ * @param {object} userData - Contains email, password, full_name, role.
+ */
+export const registerUser = async (userData) => {
+  try {
+    // We use the global axios here since you don't have a token yet.
+    const response = await axios.post('http://127.0.0.1:8000/api/users/register', userData);
+    return response.data;
+  } catch (error) {
+    console.error("Error registering user:", error);
+    throw new Error(error.response?.data?.detail || "Registration failed.");
+  }
+};
+
+/**
+ * Logs in a user to get an access token. This also doesn't need a token.
+ * @param {string} email - The user's email.
+ * @param {string} password - The user's password.
+ */
+export const loginUser = async (email, password) => {
+  const formData = new FormData();
+  formData.append('username', email);
+  formData.append('password', password);
+
+  try {
+    const response = await axios.post('http://127.0.0.1:8000/api/token', formData);
+    if (response.data.access_token) {
+        localStorage.setItem('userToken', response.data.access_token);
+    }
+    return response.data;
+  } catch (error) {
+    console.error("Error logging in:", error);
+    throw new Error(error.response?.data?.detail || "Login failed.");
+  }
+};
+
+
+// --- Protected API Functions (Use apiClient) ---
 
 /**
  * Fetches a paginated list of all candidates.
  */
 export const getCandidates = async () => {
-  try {
-    const response = await axios.get(`${API_URL}/api/candidates/`);
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching candidates:", error);
-    throw error; // Re-throw the error to be handled by the component
-  }
+  const response = await apiClient.get('/api/candidates/');
+  return response.data;
 };
 
 /**
  * Fetches a single candidate by their unique ID.
- * @param {number} id - The ID of the candidate to fetch.
  */
 export const getCandidateById = async (id) => {
-  try {
-    const response = await axios.get(`${API_URL}/api/candidates/${id}`);
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching candidate with id ${id}:`, error);
-    throw error;
-  }
+  const response = await apiClient.get(`/api/candidates/${id}`);
+  return response.data;
 };
 
 /**
- * Searches for candidates based on a query term (name or skill).
- * @param {string} query - The search term.
+ * Searches for candidates based on a query term.
  */
 export const searchCandidates = async (query) => {
-  if (!query) {
-    // Return an empty array if the search query is empty to avoid an unnecessary API call
-    return [];
-  }
-  try {
-    const response = await axios.get(`${API_URL}/api/candidates/search/?q=${query}`);
-    return response.data;
-  } catch (error) {
-    console.error("Error searching candidates:", error);
-    throw error;
-  }
+  if (!query) return [];
+  const response = await apiClient.get(`/api/candidates/search/?q=${query}`);
+  return response.data;
 };
 
 /**
  * Updates a candidate's profile information.
- * @param {number} id - The ID of the candidate to update.
- * @param {object} dataToUpdate - An object containing the fields to update.
  */
 export const updateCandidate = async (id, dataToUpdate) => {
-  try {
-    const response = await axios.put(`${API_URL}/api/candidates/${id}`, dataToUpdate);
-    return response.data;
-  } catch (error) {
-    console.error(`Error updating candidate with id ${id}:`, error);
-    throw error;
-  }
+  const response = await apiClient.put(`/api/candidates/${id}`, dataToUpdate);
+  return response.data;
 };
 
 /**
- * Uploads one or more resume files to the backend.
- * @param {FileList} files - The list of files from a file input.
+ * Uploads one or more resume files.
  */
 export const uploadResumes = async (files) => {
   const formData = new FormData();
   for (const file of files) {
     formData.append('resumes', file);
   }
-  try {
-    const response = await axios.post(`${API_URL}/api/candidates/bulk-upload`, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  } catch (error) {
-    console.error("Error uploading resumes:", error);
-    throw error;
-  }
+  const response = await apiClient.post('/api/candidates/bulk-upload', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
 };

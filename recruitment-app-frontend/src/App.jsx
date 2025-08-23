@@ -1,20 +1,47 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-// We will create these page components in the next steps
-import HomePage from './pages/HomePage';
-import CandidateListPage from './pages/CandidateListPage';
-import CandidateProfilePage from './pages/CandidateProfilePage';
-import UploadPage from './pages/UploadPage';
+import Navbar from './components/Navbar/Navbar';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 
-export default function App() {
+// Pages
+import AuthPage from './pages/AuthPage/AuthPage';
+import DashboardPage from './pages/Dashboard/DashboardPage';
+import UploadPage from './pages/UploadPage/UploadPage';
+import CandidatesPage from './pages/CandidatesPage/CandidatesPage';
+import JobsPage from './pages/JobsPage/JobsPage';
+import CommentsPage from './pages/CommentsPage/CommentsPage';
+import AllInterviewsPage from './pages/AllInterviewsPage/AllInterviewsPage';
+import TagsPage from './pages/TagsPage/TagsPage';
+
+import './App.css';
+
+function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/candidates" element={<CandidateListPage />} />
-        <Route path="/upload" element={<UploadPage />} />
-        <Route path="/candidate/:candidateId" element={<CandidateProfilePage />} />
-      </Routes>
+      <Navbar />
+      <div className="app-container">
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<AuthPage />} />
+          <Route path="/login" element={<AuthPage />} />
+
+          {/* Protected Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/upload" element={<UploadPage />} />
+            <Route path="/candidates" element={<CandidatesPage />} />
+            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/candidates/:id/comments" element={<CommentsPage />} />
+            <Route path="/interviews" element={<AllInterviewsPage />} />
+            <Route path="/tags" element={<TagsPage />} />
+          </Route>
+
+          {/* Fallback */}
+          <Route path="*" element={<h2 style={{ textAlign: 'center', marginTop: '2rem' }}>Page Not Found</h2>} />
+        </Routes>
+      </div>
     </Router>
   );
 }
+
+export default App;

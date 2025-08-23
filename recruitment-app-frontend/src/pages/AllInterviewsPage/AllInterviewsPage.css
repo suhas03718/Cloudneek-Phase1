@@ -1,0 +1,101 @@
+/* This file provides styles for the general list of all interviews */
+
+.interviews-container {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial', sans-serif;
+}
+
+.interviews-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #3f51b5;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  color: #1a237e;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Styles for the interview scheduling form */
+.schedule-interview-section {
+  padding-bottom: 2rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.interview-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.interview-form input,
+.interview-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.interview-form label {
+  font-weight: bold;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+.schedule-btn {
+  padding: 12px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.schedule-btn:hover {
+  background-color: #43a047;
+}
+
+
+/* Styles for the list of interviews */
+.interviews-list-section {
+  margin-top: 2rem;
+}
+
+.interviews-list {
+  list-style: none;
+  padding: 0;
+}
+
+.interview-item {
+  background-color: #e8f5e9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  line-height: 1.6;
+}
+
+.interview-item strong {
+  color: #1a237e;
+}
+
+/* General styles */
+.loading, .error, .no-data {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #777;
+  padding: 2rem;
+}
