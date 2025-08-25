@@ -1,0 +1,7 @@
+# This line installs all the production libraries from your main file
+-r requirements.txt
+
+# These are the libraries needed only for testing and development
+pytest
+pytest-mock
+httpx
