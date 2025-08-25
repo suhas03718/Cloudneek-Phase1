@@ -8,6 +8,7 @@ import AuthPage from './pages/AuthPage/AuthPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import UploadPage from './pages/UploadPage/UploadPage';
 import CandidatesPage from './pages/CandidatesPage/CandidatesPage';
+import CandidateDetailPage from './pages/CandidateDetailPage/CandidateDetailPage'; 
 import JobsPage from './pages/JobsPage/JobsPage';
 import CommentsPage from './pages/CommentsPage/CommentsPage';
 import AllInterviewsPage from './pages/AllInterviewsPage/AllInterviewsPage';
@@ -30,6 +31,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/upload" element={<UploadPage />} />
             <Route path="/candidates" element={<CandidatesPage />} />
+             <Route path="/candidates/:candidateId" element={<CandidateDetailPage />} />
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/candidates/:id/comments" element={<CommentsPage />} />
             <Route path="/interviews" element={<AllInterviewsPage />} />

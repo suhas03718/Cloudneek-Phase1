@@ -66,3 +66,25 @@
 .comments-btn:hover {
   background-color: #0056b3;
 }
+
+.search-bar-container {
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* Important for padding and width */
+}
+
+.candidate-info {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.candidate-info:hover {
+  color: #3f51b5; /* Highlight on hover */
+}

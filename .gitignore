@@ -1,0 +1,12 @@
+# Virtual Environment
+cnmobile-env/
+
+# Python cache
+__pycache__/
+
+# Environment variables
+.env
+
+# Credentials and Tokens
+credentials.json
+token.json
