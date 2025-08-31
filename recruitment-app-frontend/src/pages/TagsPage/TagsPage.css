@@ -1,6 +1,6 @@
 .tags-container {
-  max-width: 800px;
-  margin: 4rem auto;
+  max-width: 1100px; /* Or adjust as needed */
+  margin: 4rem auto; /* Remove top/bottom margin, let the container handle it */
   padding: 2rem;
   background-color: white;
   border-radius: 12px;

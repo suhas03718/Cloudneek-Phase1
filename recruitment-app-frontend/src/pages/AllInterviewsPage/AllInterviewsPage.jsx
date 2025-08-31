@@ -51,10 +51,19 @@ const AllInterviewsPage = () => {
       alert("Please fill in all fields.");
       return;
     }
+
+    // Create a Date object from the local time string
+    const localDate = new Date(newInterview.scheduled_at);
+
+    // Convert the local date to a UTC ISO string
+    const utcDateString = localDate.toISOString();
     
     try {
       await axios.post(INTERVIEWS_API_URL, {
+        // Spread the other fields
         ...newInterview,
+        // Send the corrected UTC string instead of the local one
+        scheduled_at: utcDateString, 
         job_application_id: parseInt(newInterview.job_application_id),
       });
       alert("Interview successfully scheduled!");
@@ -64,7 +73,7 @@ const AllInterviewsPage = () => {
       console.error("Failed to schedule interview:", err);
       alert("Failed to schedule interview. An error occurred.");
     }
-  };
+};
 
   if (loading) return <div className="loading">Loading interviews...</div>;
   if (error) return <div className="error">{error}</div>;

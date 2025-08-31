@@ -1,0 +1,112 @@
+/* src/components/Sidebar/Sidebar.css */
+.sidebar {
+    background-color: #1a237e; /* Dark blue background */
+    color: #e0e0e0;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    transition: width 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.sidebar.open {
+    width: 260px;
+}
+
+.sidebar.closed {
+    width: 80px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 1.25rem;
+    height: 70px;
+}
+
+.sidebar-logo {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar.closed .sidebar-logo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    padding-top: 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: #e0e0e0;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.nav-link.active {
+    background-color: #3f51b5; /* A lighter blue for active state */
+    color: #fff;
+    font-weight: bold;
+    border-left: 4px solid #ffab40; /* Accent color */
+}
+
+.nav-icon {
+    font-size: 1.5rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.nav-label {
+    opacity: 1;
+    transition: opacity 0.2s ease 0.1s;
+}
+
+.sidebar.closed .nav-label {
+    opacity: 0;
+    display: none;
+}
+
+.sidebar-footer {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.profile {
+    cursor: pointer;
+}
